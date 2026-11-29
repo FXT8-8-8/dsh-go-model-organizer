@@ -18,6 +18,24 @@
 
 翻译走微软 Edge 翻译通道，不需要 key、不消耗模型额度。
 
+## 配置（可选）
+
+渠道切换的三份本机配置放在插件的 `data/` 目录，**不随仓库分发**（里面是你的渠道 ID）。仓库的 `examples/` 里有空模板，复制过去改即可：
+
+```sh
+cd ~/.dsh/dsh-go/plugins/local-model-organizer
+mkdir -p data
+cp examples/chain.json examples/channels.json examples/routing.json data/
+```
+
+| 文件 | 作用 | 不存在时 |
+|---|---|---|
+| `data/chain.json` | 首选切换链，按顺序排的 `{provider, model}` 列表 | 用空链（不指定首选，全部候选一起竞速） |
+| `data/channels.json` | 渠道覆盖：`{"<渠道ID>": {"pool": true, "quotaPolicy": "daily"}}` | 用内置默认规则 |
+| `data/routing.json` | `{"sameFamily": false}` 决定是否优先同厂模型 | 默认不同厂 |
+
+改完立即生效，不用重启引擎（按文件 mtime 自动重读）。
+
 ## 安装
 
 插件市场：在插件页启用「自定义插件索引」，添加索引地址后安装。
