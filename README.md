@@ -1,8 +1,8 @@
 # 模型管理（dsh-go 插件）
 
-给 dsh-go 手机 App 用的本地插件：把当前主机的模型按渠道和分类整理出来，方便切换、体检和清理；渠道额度耗尽时自动换渠道，报错还能一键翻成中文。
+给 dsh-go 手机 App 用的本地插件：把当前主机的模型按渠道和分类整理出来，方便切换、体检和清理，报错还能一键翻成中文。
 
-> 0.3.0 起，原「渠道自动切换」（local-channel-failover）已并入本插件，作为模型管理面板「渠道」区里的**渠道切换**二级界面。旧插件不再单独安装。
+> 额度耗尽自动换渠道由独立插件 `local-channel-failover` 负责；本插件只做模型管理与通断测试，并**只读**它的摘除状态来避免把已停用渠道误判成绿。两者各装各的，互不合并。
 
 ## 功能
 
@@ -12,29 +12,9 @@
 - **通断测试**：绿点=能连上且正常返回、黄点=没有返回结果（空流/超时/中止）、红点=返回了错误（连不上/认证失败/余额不足/限流）；会检查返回文本，网关把「余额不足」当正常回复流出也能识别成红点；已被「渠道自动切换」摘除的渠道（余额不足/额度用完/密钥失效）直接判红、跳过请求，不被转移到别的渠道误判成绿；再点取消；限流自动退避重试
 - **批量清理**：模型编辑模式支持多选、全选、批量删除（带确认）
 - **报错翻译**：抓当前对话最新的报错并翻成中文，可切回原文；只翻当前对话，无报错时提示「无报错内容可供翻译」
-- **渠道切换**（原独立插件，现为渠道区里的二级界面）：额度耗尽、余额不足、密钥失效、限流时，在同一条消息里自动换到可用渠道，你不用重发。点渠道区「渠道切换」看每个渠道的实时状态、失败详情与切换历史，可单渠道恢复或全部恢复
-- **自动回池**：每日额度类次日 0 点自动探测；限流/网络类 30 秒短冷却；余额/key 类到期自动重试，也可手动恢复
 - **实时刷新**：在 dsh-go 的「设置 › 模型」里增删渠道、增删模型，回到本面板即刻对齐；面板重开时也会先对比配置再渲染，不用手点
 
 翻译走微软 Edge 翻译通道，不需要 key、不消耗模型额度。
-
-## 配置（可选）
-
-渠道切换的三份本机配置放在插件的 `data/` 目录，**不随仓库分发**（里面是你的渠道 ID）。仓库的 `examples/` 里有空模板，复制过去改即可：
-
-```sh
-cd ~/.dsh/dsh-go/plugins/local-model-organizer
-mkdir -p data
-cp examples/chain.json examples/channels.json examples/routing.json data/
-```
-
-| 文件 | 作用 | 不存在时 |
-|---|---|---|
-| `data/chain.json` | 首选切换链，按顺序排的 `{provider, model}` 列表 | 用空链（不指定首选，全部候选一起竞速） |
-| `data/channels.json` | 渠道覆盖：`{"<渠道ID>": {"pool": true, "quotaPolicy": "daily"}}` | 用内置默认规则 |
-| `data/routing.json` | `{"sameFamily": false}` 决定是否优先同厂模型 | 默认不同厂 |
-
-改完立即生效，不用重启引擎（按文件 mtime 自动重读）。
 
 ## 安装
 
@@ -55,26 +35,6 @@ dsh plugin --profile web add dsh-go-model-organizer
 - 「同步模型」会按面板集合增删配置里的模型；写前自动快照到 `~/.dsh/dsh-go/backups/model-sync-*.json`（留最近 10 份），点「撤销同步」一键补回
 - 通断测试会真实调用接口，整批测试会消耗少量额度
 - 渠道增删自动跟新靠两条判据同时盯着：配置里的「渠道 + 各渠道模型 id 列表」签名，和引擎注册表里的渠道集合。任一变化立即整表重读；都没变时每 15 秒兜底重读一次（渠道改名、模型属性变化这类签名抓不到的变化靠它）。两条都读不到的间隙沿用上一次结果，不会把面板刷成空白；面板不含手动刷新按钮，重开面板即按最新配置渲染
-- 摘除/恢复会广播模型目录变更，App 的「选择模型」弹窗随之刷新，不用重启引擎
-- 日志：运行日志与排障探针统一写到 `logs/failover-<日期>.log`，按天分文件、单文件超 2MB 滚动、保留 7 天后自动清理。想关掉探针写日志，用 `DSH_MO_PROBE=0` 重启引擎
-
-## 卸载旧插件
-
-0.3.0 之前若单独装过「渠道自动切换」，需要停用它，否则两套切换内核会同时拦截模型请求、各维护一份摘除状态：
-
-```sh
-dsh plugin --profile web remove local-channel-failover
-python3 - <<'PY'
-# 或者只改 profile 的 bundles 列表（等价写法）
-p = os.path.expanduser('~/.dsh/profiles/web/package.json')
-d = json.load(open(p))
-b = d['dsh']['profile']['bundles']
-if 'local-channel-failover' in b:
-    b.remove('local-channel-failover')
-    json.dump(d, open(p, 'w'), ensure_ascii=False, indent=1)
-    print('已停用 local-channel-failover')
-PY
-```
 
 ## 误删了怎么恢复
 
@@ -182,10 +142,11 @@ git push
 
 要立刻让已添加索引的人拿到新版，用 raw 地址，或把索引地址换成 `@<commit>` 固定版本。
 
-推送凭据目前明文写在 `.git/config` 的 remote 里（Personal Access Token，需 `repo` 权限）。token 过期后要重新生成并：
+推送凭据用 git 的 credential store 管理（`~/.git-credentials`，由 `git config credential.helper store` 启用），**不要把 token 写进仓库或 `.git/config` 的 remote URL**。token 过期后重新生成并更新凭据文件即可：
 
 ```sh
-git remote set-url origin https://USER:新TOKEN@github.com/USER/REPO.git
+git config --global credential.helper store
+# 下一次 push 时按提示输入用户名与新 token，git 会写入 ~/.git-credentials
 ```
 
 版本号变更时同步改 `package.json` 与索引里的 `version`。

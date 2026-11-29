@@ -1,6 +1,0 @@
-{
-  "<你的渠道ID>": {
-    "pool": true,
-    "quotaPolicy": "daily"
-  }
-}

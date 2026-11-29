@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-model-organizer",
-  "version": "0.3.0",
+  "version": "0.2.3",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
@@ -58,18 +58,6 @@
             "session.tab",
             "features"
           ]
-        },
-        {
-          "id": "failover",
-          "title": {
-            "zh": "渠道切换",
-            "en": "Failover"
-          },
-          "icon": "fork",
-          "placement": [
-            "session.tab",
-            "features"
-          ]
         }
       ],
       "message.actions": [
@@ -81,22 +69,14 @@
           },
           "icon": "translate"
         }
-      ],
-      "composer.strip": [
-        {
-          "id": "served",
-          "icon": "warning"
-        }
       ]
     }
   },
-  "description": "模型管理、渠道切换与报错翻译：按渠道/分类列出模型、通断测试、批量删除、额度耗尽自动换渠道与手动恢复，报错一键翻译",
+  "description": "按渠道与五大类列出模型，支持通断测试、批量删除与同步写回，报错一键翻成中文",
   "keywords": [
     "dsh-go",
     "dsh-go-plugin",
     "models",
-    "failover",
-    "channel",
     "translate"
   ],
   "files": [
