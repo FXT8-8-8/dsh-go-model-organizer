@@ -42,7 +42,7 @@ cp examples/chain.json examples/channels.json examples/routing.json data/
 
 手动安装：
 
-***REMOVED***
+```sh
 dsh plugin --profile web add dsh-go-model-organizer
 ```
 
@@ -62,10 +62,10 @@ dsh plugin --profile web add dsh-go-model-organizer
 
 0.3.0 之前若单独装过「渠道自动切换」，需要停用它，否则两套切换内核会同时拦截模型请求、各维护一份摘除状态：
 
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
+```sh
+dsh plugin --profile web remove local-channel-failover
+python3 - <<'PY'
+# 或者只改 profile 的 bundles 列表（等价写法）
 p = os.path.expanduser('~/.dsh/profiles/web/package.json')
 d = json.load(open(p))
 b = d['dsh']['profile']['bundles']
@@ -82,7 +82,7 @@ PY
 
 1. **面板里点「撤销同步」**：读最近一份写前快照，只把丢掉的模型按原位置补回，不删任何东西。
 2. **命令行预演再写盘**（仓库自带脚本）：
-   ***REMOVED***
+   ```sh
    cd ~/.dsh/dsh-go/plugins/local-model-organizer
    python3 tools/restore-models.py --list                       # 所有可用快照
    python3 tools/restore-models.py --diff  <快照>                # 看丢了哪些模型
@@ -100,7 +100,7 @@ PY
 
 ### 1. 发 npm
 
-***REMOVED***
+```sh
 npm publish --registry=https://registry.npmjs.org/ --access public
 ```
 
@@ -154,7 +154,7 @@ MIT
 
 更新一个版本：
 
-***REMOVED***
+```sh
 # 1. 改代码后提交
 git add -A && git commit -m "说明改了什么"
 
@@ -184,7 +184,7 @@ git push
 
 推送凭据目前明文写在 `.git/config` 的 remote 里（Personal Access Token，需 `repo` 权限）。token 过期后要重新生成并：
 
-***REMOVED***
+```sh
 git remote set-url origin https://USER:新TOKEN@github.com/USER/REPO.git
 ```
 
