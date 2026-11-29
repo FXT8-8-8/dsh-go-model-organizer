@@ -16,12 +16,24 @@
         "en": "Model manager"
       },
       "description": {
-        "zh": "按渠道与五大类列出模型，支持通断测试、批量删除、额度耗尽自动换渠道与手动恢复，报错一键翻译",
-        "en": "Group models by provider and category, test reachability, delete in bulk, fail over when quota runs out, and translate errors"
+        "zh": "按渠道与五大类列出模型，支持通断测试、批量删除、渠道排序与同步写回，报错一键翻译",
+        "en": "Group models by provider and category, test reachability, delete in bulk, reorder providers, and translate errors"
       },
       "author": "FXT8-8-8",
       "metadata": {},
       "versions": [
+        {
+          "version": "0.4.0",
+          "publishTimestamp": 1795970081,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/FXT8-8-8/dsh-go-model-organizer",
+            "commit": "3767bec"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.2 <0.5.0-0"
+          }
+        },
         {
           "version": "0.3.0",
           "publishTimestamp": 1795962450,
