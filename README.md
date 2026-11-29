@@ -47,7 +47,7 @@ dsh plugin --profile web add dsh-go-model-organizer
 ***REMOVED***
 ***REMOVED***
 ***REMOVED***
-import json
+***REMOVED***
 p = os.path.expanduser('~/.dsh/profiles/web/package.json')
 d = json.load(open(p))
 b = d['dsh']['profile']['bundles']
