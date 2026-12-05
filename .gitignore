@@ -4,6 +4,7 @@ node_modules/
 *.tgz
 
 # 本机运行时状态（每台机器自己生成，不进仓库）
+data/disabled-providers.json
 data/state.json
 data/switch-history.json
 data/learned.json
