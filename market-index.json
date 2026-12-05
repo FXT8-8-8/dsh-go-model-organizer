@@ -28,7 +28,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/FXT8-8-8/dsh-go-model-organizer",
-            "commit": "5624e85"
+            "commit": "551d0d4"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2 <0.5.0-0"
