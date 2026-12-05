@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-model-organizer",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
@@ -72,12 +72,13 @@
       ]
     }
   },
-  "description": "按渠道与五大类列出模型，支持通断测试、批量删除与同步写回，报错一键翻成中文",
+  "description": "按渠道与五大类列出模型，支持通断测试、批量删除、渠道启停与排序、同步写回，报错一键翻成中文",
   "keywords": [
     "dsh-go",
     "dsh-go-plugin",
     "models",
-    "translate"
+    "translate",
+    "provider-toggle"
   ],
   "files": [
     "lib",
