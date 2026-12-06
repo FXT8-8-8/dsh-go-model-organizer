@@ -233,6 +233,8 @@ modern（libxposed）通道的三条硬约束，实测得出：
 4. 界面操作优先后台方案（Shell、dumpsys、settings 等）；前台操作需提前说明，尽量避免弹窗、切前台。
 5. 禁止主动读屏。
 6. root 桥 10 秒内无响应即停止操作，直接反馈用户，禁止重试。
+   - **绝对禁止的命令**（2026-12-06 实测把手机搞到卡死）：`dmesg`、`dmesg -T`、`logcat -d` 全量、`logcat -b all`、任何不带 `-t <条数>` 上限的 logcat、任何 `find`/`grep -r` 扫 `/proc`、`/sys`、`/data`。这些在 proot 环境里会把整个 kernel buffer / 全量日志读进内存，**进程卡死占内存并拖垮引擎与整机**。查内核日志改用 `logcat -d -t 200`（限定条数）；查 OOM 优先看 App 诊断的 `processExits` 段（`mcp__phone__diagnostics`），不要碰 dmesg。
+   - root 桥命令**必须**写成文件再下发（`printf '...' > /tmp/x.sh` + `bash ~/rootctl/root-run.sh < /tmp/x.sh`），且外层加 `timeout 15`。命令超时要立刻清 `~/rootctl/in/req-*.sh` 与 `~/rootctl/status/stat` 里的 `busy=` 行；桥离线（心跳差 >180 秒）时**不再下发任何 root 桥命令**，改用 `mcp__phone__diagnostics` 或直接读本机文件。
 7. 严禁修改系统全局旋转/方向设置；应用方向需求用自身配置或启动参数实现；确需临时修改须先说明理由并确认，用完立即恢复原值并反馈。
 8. 模拟点击/滑动优先用 `input tap x y`、`input swipe x1 y1 x2 y2 d`，经 root 桥或 shell 直接执行，不依赖无障碍服务；坐标取不到时按「uiautomator dump 失败 → screencap + tesseract tsv 算文字标签 bbox 中心」走。
 9. 无障碍只在需要持续监听界面事件或读控件树时才开：`settings put secure enabled_accessibility_services <包名>/<服务>` 加 `accessibility_enabled 1`，用完置 0 并清空列表；开启期间银行、支付类 App 可能检测无障碍并拒绝运行。
