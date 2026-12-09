@@ -81,7 +81,7 @@
     "provider-toggle"
   ],
   "files": [
-    "lib",
+    "lib/index.js",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
