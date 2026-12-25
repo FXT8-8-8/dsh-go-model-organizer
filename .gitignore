@@ -18,3 +18,6 @@ logs/
 
 # 本地备份，不进仓库
 lib/*.bak-*
+
+# 全局规则不再进本仓库，唯一副本见私有仓库 FXT8-8-8/dsh-agents-rules
+AGENTS.md
