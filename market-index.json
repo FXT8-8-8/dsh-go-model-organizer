@@ -23,6 +23,18 @@
       "metadata": {},
       "versions": [
         {
+          "version": "0.4.7",
+          "publishTimestamp": 1798455818,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/FXT8-8-8/dsh-go-model-organizer",
+            "commit": "066143aaab933927297804ad514d415f50511262"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.2 <0.5.0-0"
+          }
+        },
+        {
           "version": "0.4.6",
           "publishTimestamp": 1798384807,
           "source": {
